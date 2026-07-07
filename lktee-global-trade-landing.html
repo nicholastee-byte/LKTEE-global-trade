@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKTEE Global Trade — Source from Malaysia, Export to the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#12232F;
+    --paper:#F6F3EC;
+    --paper-2:#EEE8DA;
+    --cargo-red:#B7312C;
+    --amber:#B0813C;
+    --line:#D9D0BC;
+    --text:#1E2A32;
+    --text-muted:#5C6A72;
+    --white:#FFFCF6;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cargo-red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--cargo-red);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--cargo-red);}
+  .nav-links{
+    display:flex; align-items:center; gap:32px;
+    font-size:14px;
+    color:var(--text-muted);
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--cargo-red);
+    color:var(--white);
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 18px rgba(183,49,44,0.28);}
+  .btn-ghost{
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--white);}
+  .nav-cta{display:none;}
+  @media(min-width:860px){ .nav-cta{display:inline-flex;} }
+  .nav-links{display:none;}
+  @media(min-width:860px){ .nav-links{display:flex;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 32px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1fr; gap:40px;
+  }
+  @media(min-width:960px){ .hero-grid{grid-template-columns:1.1fr 0.9fr; align-items:center;} }
+
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px);
+    line-height:1.08;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--cargo-red);
+    font-weight:500;
+  }
+  .hero p{
+    font-size:17px;
+    color:var(--text-muted);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:36px;}
+
+  .hero-stats{
+    display:flex; gap:0;
+    border-top:1px solid var(--line);
+    padding-top:22px;
+  }
+  .hero-stats div{
+    flex:1;
+    padding-right:20px;
+  }
+  .hero-stats strong{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    color:var(--ink);
+    display:block;
+  }
+  .hero-stats span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  /* manifest card / signature visual in hero */
+  .manifest-card{
+    background:var(--ink);
+    color:var(--white);
+    border-radius:4px;
+    padding:30px 28px;
+    position:relative;
+    box-shadow:0 24px 50px rgba(18,35,47,0.22);
+  }
+  .manifest-card::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px dashed rgba(246,243,236,0.28);
+    border-radius:2px;
+    pointer-events:none;
+  }
+  .manifest-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(246,243,236,0.55);
+    margin-bottom:22px;
+  }
+  .manifest-head strong{color:var(--white); display:block; font-size:12px; margin-bottom:4px;}
+  .route{
+    display:flex; align-items:center; gap:0;
+    margin:26px 0 30px;
+  }
+  .route .port{
+    font-family:'Fraunces', serif; font-size:20px; font-weight:600;
+  }
+  .route .port small{
+    display:block; font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.08em; color:rgba(246,243,236,0.5);
+    font-weight:400; margin-top:2px;
+  }
+  .route-line{
+    flex:1; height:1px; background:repeating-linear-gradient(90deg, rgba(246,243,236,0.5) 0 6px, transparent 6px 12px);
+    margin:0 14px; position:relative;
+  }
+  .route-line::after{
+    content:"→";
+    position:absolute; right:-4px; top:-10px;
+    color:rgba(246,243,236,0.6);
+  }
+  .manifest-rows{border-top:1px solid rgba(246,243,236,0.18);}
+  .manifest-row{
+    display:flex; justify-content:space-between;
+    padding:11px 0;
+    font-size:13px;
+    border-bottom:1px solid rgba(246,243,236,0.14);
+  }
+  .manifest-row span:first-child{color:rgba(246,243,236,0.65);}
+  .manifest-row span:last-child{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--amber);
+    letter-spacing:0.04em;
+  }
+  .stamp{
+    position:absolute; bottom:20px; right:24px;
+    width:64px; height:64px;
+    border:1.5px solid var(--cargo-red);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-12deg);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8.5px;
+    letter-spacing:0.06em;
+    text-align:center;
+    color:var(--cargo-red);
+    line-height:1.3;
+    opacity:0.9;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:84px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(26px, 3.4vw, 36px);
+    margin-top:14px;
+  }
+  .section-head p{color:var(--text-muted); margin-top:14px; font-size:16px;}
+
+  .divider{
+    border:none; border-top:1px solid var(--line);
+    max-width:1180px; margin:0 auto;
+  }
+
+  /* ---------- SERVICES GRID ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:1fr; gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(min-width:720px){ .services-grid{grid-template-columns:1fr 1fr;} }
+  @media(min-width:1080px){ .services-grid{grid-template-columns:1fr 1fr 1fr;} }
+  .service-card{
+    background:var(--paper);
+    padding:34px 30px;
+    transition:background .2s ease;
+  }
+  .service-card:hover{background:var(--white);}
+  .service-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--amber);
+    letter-spacing:0.08em;
+  }
+  .service-card h3{
+    font-size:19px;
+    margin:14px 0 10px;
+  }
+  .service-card p{
+    color:var(--text-muted);
+    font-size:14.5px;
+  }
+
+  /* ---------- PROCESS (signature) ---------- */
+  .process{background:var(--ink); color:var(--white);}
+  .process .section-head h2, .process .eyebrow{color:var(--white);}
+  .process .eyebrow{color:var(--amber);}
+  .process .eyebrow::before{background:var(--amber);}
+  .process .section-head p{color:rgba(246,243,236,0.62);}
+
+  .lane{
+    position:relative;
+    display:grid; grid-template-columns:1fr; gap:28px;
+  }
+  @media(min-width:900px){ .lane{grid-template-columns:repeat(3,1fr); gap:0;} }
+
+  .lane-line{
+    display:none;
+  }
+  @media(min-width:900px){
+    .lane-line{
+      display:block;
+      position:absolute;
+      top:26px; left:8%; right:8%;
+      height:1px;
+      background:repeating-linear-gradient(90deg, rgba(246,243,236,0.35) 0 8px, transparent 8px 16px);
+      z-index:0;
+    }
+  }
+
+  .lane-step{
+    position:relative; z-index:1;
+    padding:0 26px;
+  }
+  @media(min-width:900px){ .lane-step{border-left:1px solid rgba(246,243,236,0.14);} }
+  .lane-step:first-child{border-left:none; padding-left:0;}
+
+  .lane-badge{
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1px solid var(--amber);
+    color:var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    margin-bottom:20px;
+    background:var(--ink);
+  }
+  .lane-step h3{
+    color:var(--white);
+    font-size:19px;
+    margin-bottom:12px;
+  }
+  .lane-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:16px;
+  }
+  .lane-tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    color:rgba(246,243,236,0.72);
+    border:1px solid rgba(246,243,236,0.25);
+    padding:5px 10px;
+    border-radius:2px;
+  }
+  .lane-step p{color:rgba(246,243,236,0.62); font-size:14.5px;}
+
+  /* ---------- REACH / COUNTRIES ---------- */
+  .reach-top{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:48px;
+  }
+  .reach-count{
+    font-family:'Fraunces', serif;
+    font-size:clamp(48px,7vw,88px);
+    color:var(--ink);
+    line-height:0.9;
+  }
+  .reach-count span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--text-muted); margin-top:10px;
+  }
+  .region-grid{
+    display:grid; grid-template-columns:1fr; gap:0;
+    border-top:1px solid var(--line);
+  }
+  @media(min-width:720px){ .region-grid{grid-template-columns:repeat(3,1fr);} }
+  .region{
+    padding:24px 26px;
+    border-bottom:1px solid var(--line);
+  }
+  @media(min-width:720px){ .region{border-right:1px solid var(--line);} .region:nth-child(3n){border-right:none;} }
+  .region h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--cargo-red); margin-bottom:10px;
+  }
+  .region p{font-size:13.5px; color:var(--text-muted); line-height:1.7;}
+
+  /* ---------- TRUST / CERT ---------- */
+  .trust{
+    display:grid; grid-template-columns:1fr; gap:0;
+    border:1px solid var(--line);
+    background:var(--white);
+  }
+  @media(min-width:860px){ .trust{grid-template-columns:1.2fr 1fr;} }
+  .trust-copy{padding:44px;}
+  .trust-copy h3{font-size:24px; margin-bottom:14px;}
+  .trust-copy p{color:var(--text-muted); margin-bottom:20px;}
+  .badge-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.05em;
+    border:1px solid var(--ink);
+    padding:9px 14px;
+    border-radius:2px;
+  }
+  .trust-visual{
+    background:var(--paper-2);
+    border-left:1px solid var(--line);
+    padding:44px;
+    display:flex; flex-direction:column; justify-content:center; gap:18px;
+  }
+  @media(max-width:859px){ .trust-visual{border-left:none; border-top:1px solid var(--line);} }
+  .trust-visual .stat{display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px dashed var(--line); padding-bottom:12px;}
+  .trust-visual .stat strong{font-family:'Fraunces', serif; font-size:22px; color:var(--ink);}
+  .trust-visual .stat span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;}
+
+  /* ---------- CONTACT / FORM ---------- */
+  .contact{background:var(--paper-2);}
+  .contact-grid{
+    display:grid; grid-template-columns:1fr; gap:48px;
+  }
+  @media(min-width:920px){ .contact-grid{grid-template-columns:0.9fr 1.1fr;} }
+  .contact-copy h2{font-size:clamp(26px,3.4vw,34px); margin:14px 0 18px;}
+  .contact-copy p{color:var(--text-muted); max-width:420px; margin-bottom:26px;}
+  .contact-list{margin-top:30px;}
+  .contact-list li{
+    list-style:none;
+    display:flex; gap:14px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    color:var(--text-muted);
+  }
+  .contact-list li strong{color:var(--ink); min-width:110px; display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase;}
+
+  form{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:36px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:18px;}
+  @media(min-width:560px){ .form-row.two{grid-template-columns:1fr 1fr;} }
+  label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:8px;
+  }
+  input, select, textarea{
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--line);
+    background:transparent;
+    padding:10px 2px;
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    color:var(--text);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-bottom:1.5px solid var(--cargo-red);
+  }
+  textarea{resize:vertical; min-height:80px;}
+  .form-submit{
+    width:100%; border:none; margin-top:6px;
+    background:var(--cargo-red); color:var(--white);
+    padding:15px 22px; font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px;
+    cursor:pointer; border-radius:2px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .form-submit:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(183,49,44,0.28);}
+  .form-note{font-size:12px; color:var(--text-muted); margin-top:12px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:rgba(246,243,236,0.7);
+    padding:48px 0 28px;
+    font-size:13.5px;
+  }
+  .footer-top{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px;
+    padding-bottom:28px; margin-bottom:22px;
+    border-bottom:1px solid rgba(246,243,236,0.15);
+  }
+  .footer-logo{font-family:'Fraunces', serif; font-size:20px; color:var(--white);}
+  .footer-links{display:flex; gap:24px; flex-wrap:wrap;}
+  .footer-links a{color:rgba(246,243,236,0.7); text-decoration:none;}
+  .footer-links a:hover{color:var(--white);}
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:rgba(246,243,236,0.45);}
+
+  ::selection{background:var(--cargo-red); color:var(--white);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">LK<span>TEE</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#reach">Where we ship</a>
+      <a href="#trust">Why LKTEE</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Request a Quote</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Global Trade · Malaysia</div>
+        <h1>Source from Malaysia.<br>Export to <em>your</em> market.</h1>
+        <p>LKTEE is a Malaysia-based sourcing and export partner for overseas buyers. One point of contact handles procurement, warehousing, and shipping — so your goods arrive on time, properly documented, wherever you trade.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Request a Quote →</a>
+          <a href="#process" class="btn btn-ghost">See how sourcing works</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>28+</strong><span>Years in trade</span></div>
+          <div><strong>45+</strong><span>Countries served</span></div>
+          <div><strong>250+</strong><span>Brands on offer</span></div>
+        </div>
+      </div>
+
+      <div class="manifest-card">
+        <div class="manifest-head">
+          <div><strong>Shipment Manifest</strong>Ref. MY–EXP–00218</div>
+          <div style="text-align:right">Status<br><strong style="color:var(--amber)">In Transit</strong></div>
+        </div>
+        <div class="route">
+          <div class="port">MY<small>Port Klang</small></div>
+          <div class="route-line"></div>
+          <div class="port">???<small>Your port</small></div>
+        </div>
+        <div class="manifest-rows">
+          <div class="manifest-row"><span>Cargo type</span><span>FMCG · MIXED</span></div>
+          <div class="manifest-row"><span>Shipping mode</span><span>LCL / FCL</span></div>
+          <div class="manifest-row"><span>Customs</span><span>CLEARED</span></div>
+          <div class="manifest-row"><span>Documentation</span><span>ON FILE</span></div>
+        </div>
+        <div class="stamp">TÜV<br>VERIFIED<br>SUPPLIER</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Our Service Offering</div>
+        <h2>Everything between your inquiry and your warehouse door.</h2>
+        <p>Six connected services, so you're never coordinating multiple vendors across a border.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Business consultancy</h3>
+          <p>Product guidance, market opportunity analysis, and recommendations tailored to the regulations and demand of your country.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Total supply chain</h3>
+          <p>Sourcing, procurement, fulfilment, logistics, and final delivery — handled end to end, from Malaysia or other markets.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>One-stop trading hub</h3>
+          <p>Access over 250 local and international brands across food and non-food categories through a single account.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Warehousing &amp; logistics</h3>
+          <p>Self-managed storage handling up to 20 TEUs, with booking, haulage, and customs clearance through partner carriers.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3>Value-added services</h3>
+          <p>Re-packaging, LCL palletising, re-labelling, label translation, stock counts, and product photography on request.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">06</div>
+          <h3>OEM / ODM solutions</h3>
+          <p>Private-label manufacturing from market research and design through prototyping, production, and delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Step-by-step Guide</div>
+        <h2>From your first inquiry to cargo at your door.</h2>
+        <p>Three stages, one contract, one team tracking your shipment throughout.</p>
+      </div>
+
+      <div class="lane">
+        <div class="lane-line"></div>
+
+        <div class="lane-step">
+          <div class="lane-badge">01</div>
+          <h3>Inquiry &amp; procurement</h3>
+          <p>Send a request for quotation. We advise on product fit, issue a sales contract, confirm payment, and begin procurement.</p>
+          <div class="lane-tags"><span>RFQ</span><span>Advisory</span><span>Contract</span></div>
+        </div>
+
+        <div class="lane-step">
+          <div class="lane-badge">02</div>
+          <h3>Order processing</h3>
+          <p>Orders are consolidated, warehoused, staged, and stuffed into your choice of LCL or FCL, with value-added services applied.</p>
+          <div class="lane-tags"><span>Warehousing</span><span>LCL/FCL</span><span>Staging</span></div>
+        </div>
+
+        <div class="lane-step">
+          <div class="lane-badge">03</div>
+          <h3>Shipping &amp; delivery</h3>
+          <p>We book the shipment, clear customs, arrange point-to-point delivery, and keep you updated until it reaches you.</p>
+          <div class="lane-tags"><span>Customs</span><span>Tracking</span><span>After-sales</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REACH -->
+  <section id="reach">
+    <div class="wrap">
+      <div class="reach-top">
+        <div>
+          <div class="eyebrow">Where We Ship</div>
+          <h2 style="margin-top:14px; font-size:clamp(24px,3vw,32px);">Exporting to 45+ countries, and counting.</h2>
+        </div>
+        <div class="reach-count">45+<span>Active export markets</span></div>
+      </div>
+
+      <div class="region-grid">
+        <div class="region">
+          <h4>Asia</h4>
+          <p>Bangladesh, Brunei, Cambodia, China, Hong Kong, India, Indonesia, Macau, Maldives, Mauritius, Philippines, Singapore, Sri Lanka, Taiwan, Vietnam</p>
+        </div>
+        <div class="region">
+          <h4>Middle East</h4>
+          <p>Iran, Iraq, Kuwait, Lebanon, Saudi Arabia, United Arab Emirates</p>
+        </div>
+        <div class="region">
+          <h4>Europe</h4>
+          <p>Belgium, France, Germany, Lithuania, Netherlands, Poland, Spain, United Kingdom</p>
+        </div>
+        <div class="region">
+          <h4>Africa</h4>
+          <p>Djibouti, Gambia, Ghana, Nigeria, Seychelles, South Africa</p>
+        </div>
+        <div class="region">
+          <h4>North &amp; Central America</h4>
+          <p>Canada, United States, Belize</p>
+        </div>
+        <div class="region">
+          <h4>Oceania</h4>
+          <p>Australia, Fiji, French Polynesia, Guam, Kiribati, Nauru, New Zealand, Papua New Guinea, Samoa, Tonga, Tuvalu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="trust">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Why Buyers Trust LKTEE</div>
+        <h2>Verified, audited, and built for long-term partnerships.</h2>
+      </div>
+
+      <div class="trust">
+        <div class="trust-copy">
+          <h3>Malaysia's first Alibaba.com Verified Supplier</h3>
+          <p>Our operations were inspected and audited by TÜV Rheinland, one of the world's leading certification bodies, covering our authenticity, capability, and track record — so you can commit to an order with confidence before ever meeting us in person.</p>
+          <div class="badge-row">
+            <span class="badge">TÜV RHEINLAND AUDITED</span>
+            <span class="badge">ALIBABA VERIFIED</span>
+            <span class="badge">28+ YEARS TRADING</span>
+          </div>
+        </div>
+        <div class="trust-visual">
+          <div class="stat"><span>Warehouse capacity</span><strong>20 TEU</strong></div>
+          <div class="stat"><span>Brand portfolio</span><strong>250+</strong></div>
+          <div class="stat"><span>Export markets</span><strong>45+</strong></div>
+          <div class="stat" style="border-bottom:none; padding-bottom:0;"><span>Years established</span><strong>Since 1998</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Start Sourcing</div>
+          <h2>Tell us what you need. We'll quote it from Malaysia.</h2>
+          <p>Share your product interest and destination country — our trade team will reply with sourcing options, pricing, and shipping timelines.</p>
+
+          <ul class="contact-list">
+            <li><strong>Response time</strong>Within 1–2 business days</li>
+            <li><strong>Based in</strong>Selangor, Malaysia</li>
+            <li><strong>Works with</strong>Importers, distributors &amp; retailers</li>
+          </ul>
+        </div>
+
+        <form>
+          <div class="form-row two">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="company">Company</label>
+              <input id="company" type="text" placeholder="Company name">
+            </div>
+          </div>
+          <div class="form-row two">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@company.com" required>
+            </div>
+            <div>
+              <label for="country">Destination country</label>
+              <input id="country" type="text" placeholder="e.g. United Arab Emirates">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="interest">Products you're sourcing</label>
+              <input id="interest" type="text" placeholder="e.g. snacks, beverages, household goods">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us about volumes, timeline, or any specific requirements."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Send Inquiry →</button>
+          <div class="form-note">By submitting, you agree to be contacted by LKTEE's trade team regarding your inquiry.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">LKTEE</div>
+      <div class="footer-links">
+        <a href="https://www.lktee.com/">Main Site</a>
+        <a href="https://www.lktee.com/pages/global-trade">Global Trade</a>
+        <a href="https://www.lktee.com/pages/our-products">Our Products</a>
+        <a href="https://www.lktee.com/pages/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>L.K. TEE Enterprise Sdn. Bhd. (BRN: 200401010370 / 648873-P)</span>
+      <span>© 2026 LKTEE. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
